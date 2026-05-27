@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Blox Fruits - Início</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  overflow-x:hidden;
+  background:black;
+}
+
+/* FUNDO */
+
+.inicio{
+  width:100%;
+  height:100vh;
+
+  background:
+  linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+  url('https://images.alphacoders.com/131/1319294.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+
+  text-align:center;
+  color:white;
+  padding:20px;
+
+  position:relative;
+}
+
+/* EFEITO BRILHO */
+
+.inicio::before{
+  content:"";
+
+  position:absolute;
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+  120deg,
+  transparent,
+  rgba(255,255,255,0.08),
+  transparent);
+
+  animation:brilho 6s linear infinite;
+}
+
+/* MENU */
+
+.abrir-menu{
+  position:fixed;
+
+  top:20px;
+  left:20px;
+
+  width:60px;
+  height:60px;
+
+  background:rgba(0,0,0,0.8);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  border-radius:15px;
+
+  color:white;
+  font-size:35px;
+
+  cursor:pointer;
+
+  z-index:2000;
+
+  transition:0.3s;
+
+  border:2px solid gold;
+}
+
+.abrir-menu:hover{
+  background:gold;
+  color:black;
+  transform:scale(1.1) rotate(5deg);
+}
+
+/* MENU LATERAL */
+
+.menu-lateral{
+  position:fixed;
+
+  top:0;
+  left:-300px;
+
+  width:300px;
+  height:100%;
+
+  background:rgba(0,0,0,0.97);
+
+  backdrop-filter:blur(10px);
+
+  padding-top:80px;
+
+  display:flex;
+  flex-direction:column;
+
+  transition:0.5s;
+
+  z-index:1500;
+
+  border-right:3px solid gold;
+}
+
+/* TITULO */
+
+.menu-lateral h2{
+  color:gold;
+  text-align:center;
+  margin-bottom:30px;
+  font-size:35px;
+
+  animation:pulsar 2s infinite;
+}
+
+/* LINKS */
+
+.menu-lateral a{
+  color:white;
+  text-decoration:none;
+
+  padding:18px 30px;
+
+  font-size:21px;
+
+  transition:0.3s;
+}
+
+.menu-lateral a:hover{
+  background:gold;
+  color:black;
+  padding-left:45px;
+}
+
+/* FECHAR */
+
+.fechar-menu{
+  position:absolute;
+
+  top:15px;
+  right:20px;
+
+  color:white;
+  font-size:35px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.fechar-menu:hover{
+  color:red;
+  transform:rotate(180deg);
+}
+
+/* CHECK */
+
+#check{
+  display:none;
+}
+
+#check:checked ~ .menu-lateral{
+  left:0;
+}
+
+/* TITULO */
+
+.inicio h1{
+  font-size:90px;
+  text-shadow:0 0 20px gold;
+
+  animation:entrada 1s ease;
+  z-index:2;
+}
+
+/* TEXTO */
+
+.inicio p{
+  font-size:24px;
+  margin-top:20px;
+  max-width:800px;
+
+  animation:entrada 1.5s ease;
+
+  z-index:2;
+}
+
+/* BOTÕES */
+
+.botoes{
+  margin-top:40px;
+
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+
+  z-index:2;
+}
+
+.btn{
+  padding:16px 38px;
+
+  background:gold;
+  color:black;
+
+  text-decoration:none;
+
+  border-radius:12px;
+
+  font-size:20px;
+  font-weight:bold;
+
+  transition:0.3s;
+
+  box-shadow:0 0 20px rgba(255,215,0,0.7);
+}
+
+.btn:hover{
+  background:orange;
+  transform:translateY(-8px) scale(1.05);
+
+  box-shadow:0 0 30px orange;
+}
+
+/* ÍCONES FLUTUANDO */
+
+.fruta{
+  position:absolute;
+  font-size:40px;
+  animation:flutuar 5s infinite ease-in-out;
+  opacity:0.8;
+}
+
+.fruta1{
+  top:15%;
+  left:10%;
+}
+
+.fruta2{
+  top:70%;
+  left:15%;
+  animation-delay:1s;
+}
+
+.fruta3{
+  top:20%;
+  right:10%;
+  animation-delay:2s;
+}
+
+.fruta4{
+  bottom:15%;
+  right:12%;
+  animation-delay:3s;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes entrada{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes flutuar{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-20px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+@keyframes pulsar{
+
+  0%{
+    text-shadow:0 0 5px gold;
+  }
+
+  50%{
+    text-shadow:0 0 20px gold;
+  }
+
+  100%{
+    text-shadow:0 0 5px gold;
+  }
+
+}
+
+@keyframes brilho{
+
+  0%{
+    transform:translateX(-100%);
+  }
+
+  100%{
+    transform:translateX(100%);
+  }
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+  .inicio h1{
+    font-size:55px;
+  }
+
+  .inicio p{
+    font-size:18px;
+  }
+
+  .btn{
+    width:100%;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<input type="checkbox" id="check">
+
+<label for="check" class="abrir-menu">
+  ☰
+</label>
+
+<!-- MENU LATERAL -->
+
+<nav class="menu-lateral">
+
+  <label for="check" class="fechar-menu">
+    ✖
+  </label>
+
+  <h2>Blox Fruits</h2>
+
+  <a href="index.html">🏠 Início</a>
+
+  <a href="pagina2.html">📖 História</a>
+
+  <a href="pagina3.html">🍈 Frutas</a>
+
+  <a href="pagina4.html">⚔️ Espadas</a>
+
+  <a href="pagina5.html">🧠 racas</a>
+
+ <a href="pagina5.html">🔫 Armas</a>
+  
+  <a href="contato.html">📞 Contato</a>
+
+</nav>
+
+<!-- PÁGINA -->
+
+<section class="inicio">
+
+  <!-- FRUTAS ANIMADAS -->
+
+  <div class="fruta fruta1">🍇</div>
+  <div class="fruta fruta2">🍈</div>
+  <div class="fruta fruta3">🔥</div>
+  <div class="fruta fruta4">⚡</div>
+
+  <h1>BLOX FRUITS</h1>
+
+  <p>
+    Explore os mares, desbloqueie poderes incríveis e torne-se o pirata mais forte do mundo!
+  </p>
+
+  <div class="botoes">
+
+    <a href="pagina2.html" class="btn">
+      Jogar Agora
+    </a>
+
+    <a href="historia.html" class="btn">
+      Ver História
+    </a>
+
+  </div>
+
+</section>
+
+</body>
+</html>

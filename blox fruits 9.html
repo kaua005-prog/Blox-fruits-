@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário Blox Fruits</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#dfe7dd;
+      padding:20px;
+    }
+
+    /* TOPO */
+    .topo{
+      background:linear-gradient(to right,#0ea5e9,#1d4ed8);
+      height:140px;
+      border-radius:10px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:15px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .topo h1{
+      color:white;
+      font-size:45px;
+      text-shadow:2px 2px 5px black;
+    }
+
+    /* CARD */
+    .card{
+      background:white;
+      border-radius:8px;
+      padding:25px;
+      margin-bottom:15px;
+      border-left:5px solid #2563eb;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .titulo{
+      font-size:40px;
+      margin-bottom:10px;
+      color:#111827;
+    }
+
+    .descricao{
+      color:#6b7280;
+      border-bottom:1px solid #d1d5db;
+      padding-bottom:10px;
+    }
+
+    label{
+      display:block;
+      font-size:20px;
+      margin-bottom:20px;
+      color:#111827;
+    }
+
+    .obrigatorio{
+      color:red;
+    }
+
+    input, textarea, select{
+      width:100%;
+      border:none;
+      border-bottom:2px solid #9ca3af;
+      padding:12px 5px;
+      font-size:16px;
+      outline:none;
+      background:transparent;
+      margin-top:10px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus{
+      border-bottom:2px solid #2563eb;
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    .frutas{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:15px;
+    }
+
+    .frutas label{
+      font-size:18px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:8px;
+      background:#2563eb;
+      color:white;
+      font-size:20px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+      transform:scale(1.02);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPO -->
+  <div class="topo">
+    <h1>Blox Fruits</h1>
+  </div>
+
+  <!-- TITULO -->
+  <div class="card">
+
+    <div class="titulo">
+      Informações do Jogador
+    </div>
+
+    <div class="descricao">
+      Preencha o formulário sobre sua experiência no Blox Fruits.
+    </div>
+
+  </div>
+
+  <!-- NOME -->
+  <div class="card">
+
+    <label>
+      Nome <span class="obrigatorio">*</span>
+
+      <input type="text" placeholder="Digite seu nome">
+    </label>
+
+  </div>
+
+ 
+  <div class="card">
+
+    <label>
+      Turma <span class="obrigatorio">*</span>
+
+      <input type="Turma" placeholder="Turma">
+    </label>
+
+  </div>
+
+  <!-- LEVEL -->
+  <div class="card">
+
+    <label>
+      Vocé ja jogou Blox Fruits
+
+      <input type="number" placeholder="Se jogou vc gostou">
+    </label>
+
+  </div>
+
+  <!-- MELHOR FRUTA -->
+  <div class="card">
+
+    <label>
+      Qual sua fruta favorita?
+
+      <select>
+
+  <option>Rocket</option>
+  <option>Spin</option>
+  <option>Chop</option>
+  <option>Spring</option>
+  <option>Bomb</option>
+  <option>Smoke</option>
+  <option>Spike</option>
+  <option>Flame</option>
+  <option>Falcon</option>
+  <option>Ice</option>
+  <option>Sand</option>
+  <option>Dark</option>
+  <option>Diamond</option>
+  <option>Light</option>
+  <option>Rubber</option>
+  <option>Barrier</option>
+  <option>Ghost</option>
+  <option>Magma</option>
+  <option>Quake</option>
+  <option>Buddha</option>
+  <option>Love</option>
+  <option>Spider</option>
+  <option>Sound</option>
+  <option>Phoenix</option>
+  <option>Portal</option>
+  <option>Rumble</option>
+  <option>Pain</option>
+  <option>Blizzard</option>
+  <option>Gravity</option>
+  <option>Mammoth</option>
+  <option>T-Rex</option>
+  <option>Dough</option>
+  <option>Shadow</option>
+  <option>Venom</option>
+  <option>Control</option>
+  <option>Spirit</option>
+  <option>Leopard</option>
+  <option>Kitsune</option>
+  <option>Dragon</option>
+</select>
+
+    </label>
+    
+  <!-- COMENTARIO -->
+  <div class="card">
+
+    <label>
+      Comentários
+
+      <textarea placeholder="Fale sobre sua aventura no Blox Fruits..."></textarea>
+    </label>
+
+  </div>
+
+  <!-- BOTAO -->
+  <button>
+    Enviar Formulário
+  </button>
+
+</body>
+</html>
